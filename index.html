@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qual é o bracket do meu deck? | Magic Shelter</title>
+  <meta name="description" content="Cole sua lista de Commander e descubra o bracket mínimo pelas regras de 14/12/2026, com o motivo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600;700&family=Metamorphous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="https://www.youtube.com/@canalmagicshelter" target="_blank" rel="noopener"><img src="logo.png" alt="Magic Shelter"></a>
+    <h1>Qual é o bracket do meu deck?</h1>
+    <p>Regras do anúncio de 14/12/2026 (brackets ainda em beta). O site mostra o bracket e o motivo. A palavra final é da conversa na mesa.</p>
+  </header>
+
+  <main>
+    <form id="form">
+      <label for="list">Cole sua lista (uma carta por linha, nomes em inglês)</label>
+      <textarea id="list" rows="12" spellcheck="false" placeholder="Commander&#10;1 Krenko, Mob Boss&#10;&#10;Deck&#10;1 Sol Ring&#10;30 Mountain"></textarea>
+      <div class="row">
+        <button type="submit" id="go">Avaliar deck</button>
+        <button type="button" id="example" class="ghost">Carregar exemplo</button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+
+    <section id="result" hidden>
+      <div class="card verdict">
+        <div id="level"></div>
+        <div>
+          <h2 id="name"></h2>
+          <p id="summary"></p>
+        </div>
+      </div>
+      <div id="warnings"></div>
+
+      <div class="card">
+        <h3>Ajuste com a sua intenção</h3>
+        <p class="hint">A lista não conta como o deck joga. Responda para refinar.</p>
+        <label for="q-speed">Se ninguém atrapalhar, em que turno ele costuma ganhar?</label>
+        <select id="q-speed">
+          <option value="">Não sei</option>
+          <option value="1">10 ou depois</option>
+          <option value="2">Por volta do 9</option>
+          <option value="3">Por volta do 8</option>
+          <option value="4">6 ou 7</option>
+          <option value="5">5 ou antes</option>
+        </select>
+        <label class="check"><input type="checkbox" id="q-theme"> O tema vale mais que a força (abro mão de cartas boas por ele)</label>
+        <label class="check"><input type="checkbox" id="q-max"> Montei para vencer a qualquer custo (ou é cEDH)</label>
+        <label class="check" id="q-recur-row" hidden><input type="checkbox" id="q-recur"> Pretendo recorrer ou copiar o turno extra</label>
+      </div>
+
+      <div class="card">
+        <h3>Por que esse bracket</h3>
+        <div id="reasons"></div>
+      </div>
+
+      <div class="card" id="lower-card">
+        <h3>Quer jogar num bracket menor?</h3>
+        <div id="lower"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Feito pelo <strong>Canal Magic Shelter</strong>, o abrigo do jogador de Magic.</p>
+    <p>
+      <a href="https://www.youtube.com/@canalmagicshelter" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://apoia.se/canalmagicshelter" target="_blank" rel="noopener">Apoia.se</a> ·
+      <a href="https://discord.gg/6WzfSgheXN" target="_blank" rel="noopener">Discord</a>
+    </p>
+    <p class="small">Dados das cartas: Scryfall. Combos: Commander Spellbook. Fonte das regras:
+      <a href="https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026" target="_blank" rel="noopener">anúncio oficial</a>.
+      Sua lista não é guardada: os nomes das cartas são enviados ao Scryfall só para identificá-las.</p>
+    <p class="small">“Qual é o bracket do meu deck?” is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
